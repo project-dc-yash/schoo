@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandatory Public Disclosure | Marunji Campus | Crimson Anisha Global School</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES (The Professional Foundation) --- */
+        :root {
+            --navy-dark: #1a3066; 
+            --crimson: #a00000;
+            --crimson-hover: #d80000;
+            --gold: #c5a059;
+            --white: #ffffff;
+            --bg-light: #f4f7f9;
+            --text-main: #334155;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- GLOBAL RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background: var(--bg-light); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- TOP INFO BAR --- */
+        .top-bar {
+            background: var(--navy-dark);
+            color: white;
+            padding: 10px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+        .top-bar .contact-info span { margin-right: 25px; display: inline-flex; align-items: center; gap: 8px; }
+        .top-bar .socials { display: flex; align-items: center; gap: 15px; }
+        .top-bar .socials a { color: white; transition: var(--transition); font-size: 1rem; }
+        .top-bar .socials a:hover { color: var(--gold); transform: translateY(-2px); }
+
+        /* --- MAIN NAVIGATION --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 8%; }
+
+        /* Logo Area */
+        .logo-container { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .logo-text h2 { font-size: 1.3rem; line-height: 1.1; color: #111; font-weight: 800; text-transform: uppercase; }
+        .tagline-box {
+            background: var(--navy-dark);
+            color: white;
+            padding: 2px 10px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* Menu Links & Dropdown */
+        .nav-links { list-style: none; display: flex; gap: 20px; align-items: center; }
+        .nav-links > li > a { 
+            text-decoration: none; 
+            color: #333; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            font-size: 0.8rem; 
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .nav-links > li > a:hover { color: var(--crimson); }
+
+        .dropdown { position: relative; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 200px;
+            box-shadow: var(--shadow);
+            top: 100%;
+            left: 0;
+            padding: 10px 0;
+            border-top: 3px solid var(--crimson);
+            list-style: none;
+            border-radius: 0 0 8px 8px;
+        }
+        .dropdown:hover .dropdown-content { display: block; animation: slideUp 0.3s ease; }
+        .dropdown-content li a { 
+            padding: 12px 20px; 
+            display: block; 
+            text-decoration: none; 
+            color: #444; 
+            font-size: 0.9rem; 
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .dropdown-content li a:hover { background: #f8f9fa; color: var(--crimson); padding-left: 25px; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 45vh;
+            background: linear-gradient(rgba(26, 48, 102, 0.8), rgba(160, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1523050853064-9524600ad04d?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.1rem; letter-spacing: 3px; font-weight: 300; text-transform: uppercase; }
+
+        /* --- CONTENT CARDS --- */
+        .container { max-width: 1150px; margin: -60px auto 60px; padding: 0 20px; }
+        .card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            border-top: 6px solid var(--navy-dark);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s ease-out;
+        }
+        .card.active { opacity: 1; transform: translateY(0); }
+
+        .section-header { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; color: var(--crimson); }
+        .section-header i { font-size: 1.8rem; color: var(--gold); }
+
+        /* --- MODERN TABLES --- */
+        .table-wrapper { overflow-x: auto; border-radius: 12px; border: 1px solid #eef2f6; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th { background: #f8fafc; padding: 18px; text-align: left; font-size: 0.85rem; color: var(--navy-dark); text-transform: uppercase; border-bottom: 2px solid #e2e8f0; }
+        td { padding: 16px; border-bottom: 1px solid #f1f5f9; font-size: 0.95rem; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #fffcf5; }
+        .label { font-weight: 700; color: #475569; width: 30%; background: #fbfcfe; }
+
+        /* --- ACTION BUTTONS --- */
+        .btn-view {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--navy-dark);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .btn-view:hover { background: var(--crimson); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(160,0,0,0.2); }
+
+        /* --- STATS GRID --- */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-top: 25px; }
+        .stat-item {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+        }
+        .stat-item:hover { border-color: var(--gold); background: white; transform: scale(1.03); }
+        .stat-item h3 { color: var(--crimson); font-size: 1.8rem; margin-bottom: 5px; }
+        .stat-item p { font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--navy-dark); color: white; padding: 60px 20px; text-align: center; }
+        footer p { opacity: 0.8; margin-bottom: 10px; }
+        footer small { color: var(--gold); font-weight: 600; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .top-bar, .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            nav { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="contact-info">
+            <span><i class="fa fa-phone"></i> +91 8956113596</span>
+            <span><i class="fa fa-envelope"></i> info@cagschool.com</span>
+        </div>
+        <div class="socials">
+            <span>Follow our journey:</span>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo-container">
+                <div class="logo-text">
+                    <h2>Crimson Anisha<br>Global School</h2>
+                    <div class="tagline-box">Committed to Excellence</div>
+                </div>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Admission</a></li>
+                <li><a href="#">Discover <i class="fa fa-chevron-down"></i></a></li>
+                <li><a href="https://www.tictactoepreschools.com">Tic Tac Toe Preschool <i class="fa fa-chevron-down"></i></a></li>
+                <li class="dropdown">
+                    <a href="#">Mandatory Disclosure <i class="fa fa-chevron-down"></i></a>
+                    <ul class="dropdown-content">
+                        <li><a href="undri.html">Undri School</a></li>
+                        <li><a href="marunji.html">Marunji School</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Experience <i class="fa fa-chevron-down"></i></a></li>
+                <li><a href="#">Connect <i class="fa fa-chevron-down"></i></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <p>Marunji Campus</p>
+        <h1>Mandatory Public Disclosure</h1>
+    </section>
+
+    <div class="container">
+        
+        <div class="card reveal">
+            <div class="section-header">
+                <i class="fa-solid fa-circle-info"></i>
+                <h2>General Information</h2>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <tr><td class="label">School Name</td><td>Crimson Anisha Global School, Marunji</td></tr>
+                    <tr><td class="label">Affiliation No.</td><td>1130647</td></tr>
+                    <tr><td class="label">School Code</td><td>30572</td></tr>
+                    <tr><td class="label">Principal</td><td>Ms. Toshima Singh Rajput (MCA, M.S., C.E.H, B.Ed)</td></tr>
+                    <tr><td class="label">Complete Address</td><td>Life Republic Township, Sr.No.74, Marunji-Hinjewadi Road, Pune 411057</td></tr>
+                    <tr><td class="label">Email</td><td>info@cagschool.com</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <div class="section-header">
+                <i class="fa-solid fa-file-shield"></i>
+                <h2>Documents & Information</h2>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Document Name</th><th style="text-align: center;">Action</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Affiliation Letter (Recent Extension)</td><td align="center"><a href="https://drive.google.com/file/d/1YcQmdZsI7ezvFAO3nz5Hm6RW1qHCapE1/view" class="btn-view" target="_blank"><i class="fa-solid fa-eye"></i> View PDF</a></td></tr>
+                        <tr><td>Society/Trust Registration</td><td align="center"><a href="https://drive.google.com/file/d/1qp_HSt6uypn6_IFFezw-zyV693KmenN8/view" class="btn-view" target="_blank"><i class="fa-solid fa-eye"></i> View PDF</a></td></tr>
+                        <tr><td>No Objection Certificate (NOC)</td><td align="center"><a href="https://drive.google.com/file/d/119W2NZ4OttqHZ07vAInQMwWaIkJfWfnT/view" class="btn-view" target="_blank"><i class="fa-solid fa-eye"></i> View PDF</a></td></tr>
+                        <tr><td>Building Safety Certificate</td><td align="center"><a href="https://drive.google.com/file/d/1V2eTZjw8RricK9K7Z-2EQqxyQYx3kQL3/view" class="btn-view" target="_blank"><i class="fa-solid fa-eye"></i> View PDF</a></td></tr>
+                        <tr><td>Fire Safety Certificate</td><td align="center"><a href="https://drive.google.com/file/d/1hAIhUsiqiPnK5W9a-RUr7FV0lcLXZ7ES/view" class="btn-view" target="_blank"><i class="fa-solid fa-eye"></i> View PDF</a></td></tr>
+                        <tr><td>Water, Health & Sanitation Certificate</td><td align="center"><a href="https://drive.google.com/file/d/1DE_yF_bpnMewS0dNCdPG8Dwwd18wes5G/view" class="btn-view" target="_blank"><i class="fa-solid fa-eye"></i> View PDF</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <div class="section-header">
+                <i class="fa-solid fa-chart-column"></i>
+                <h2>Board Examination Results</h2>
+            </div>
+            
+            <h3 style="margin-bottom: 15px; color: var(--navy-dark); font-size: 1.1rem;">Class X Performance</h3>
+            <div class="table-wrapper" style="margin-bottom: 40px;">
+                <table>
+                    <thead>
+                        <tr><th>Year</th><th>Registered Students</th><th>Passed Students</th><th>Pass Percentage</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>2024-25</td><td>35</td><td>33</td><td><strong style="color: #059669;">94.28%</strong></td></tr>
+                        <tr><td>2023-24</td><td>28</td><td>28</td><td><strong style="color: #059669;">100%</strong></td></tr>
+                        <tr><td>2022-23</td><td>15</td><td>13</td><td><strong style="color: #059669;">86.66%</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 style="margin-bottom: 15px; color: var(--navy-dark); font-size: 1.1rem;">Class XII Performance</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr><th>Year</th><th>Registered Students</th><th>Passed Students</th><th>Pass Percentage</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>2024-25</td><td>57</td><td>52</td><td><strong style="color: #059669;">91.22%</strong></td></tr>
+                        <tr><td>2023-24</td><td>7</td><td>7</td><td><strong style="color: #059669;">100%</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <div class="section-header">
+                <i class="fa-solid fa-building-columns"></i>
+                <h2>Infrastructure & Staff Overview</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>108,772</h3>
+                    <p>Campus Area (SQ MTR)</p>
+                </div>
+                <div class="stat-item">
+                    <h3>61</h3>
+                    <p>Class Rooms</p>
+                </div>
+                <div class="stat-item">
+                    <h3>95</h3>
+                    <p>Total Teachers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>08</h3>
+                    <p>Laboratories</p>
+                </div>
+                <div class="stat-item">
+                    <h3>YES</h3>
+                    <p>Internet Facility</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Crimson Anisha Global School - Marunji Campus</p>
+        <p><small>Affiliated to CBSE, New Delhi (Affiliation No: 1130647)</small></p>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandatory Public Disclosure | Undri Campus | Crimson Anisha Global School</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --navy-dark: #1a3066; 
+            --crimson: #a00000;
+            --gold: #c5a059;
+            --white: #ffffff;
+            --bg-light: #f8fafc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background: var(--bg-light); color: var(--navy-dark); line-height: 1.6; }
+
+        /* --- TOP INFO BAR (Matching Image) --- */
+        .top-bar {
+            background: var(--navy-dark);
+            color: white;
+            padding: 8px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+        .top-bar .contact-info span { margin-right: 20px; }
+        .top-bar .socials { display: flex; align-items: center; gap: 15px; }
+        .top-bar .socials a { color: white; text-decoration: none; font-size: 1rem; transition: 0.3s; }
+        .top-bar .socials a:hover { color: var(--gold); }
+
+        /* --- MAIN NAVIGATION --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 8%; }
+
+        /* Logo Styling */
+        .logo-container { display: flex; align-items: center; gap: 15px; }
+        .logo-text h2 { font-size: 1.3rem; line-height: 1.1; color: #222; font-weight: 800; text-transform: uppercase; }
+        .tagline-box {
+            background: var(--navy-dark);
+            color: white;
+            padding: 2px 10px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-top: 4px;
+            text-transform: capitalize;
+        }
+
+        /* Nav Links & Dropdown */
+        .nav-links { list-style: none; display: flex; gap: 20px; align-items: center; }
+        .nav-links a { text-decoration: none; color: #333; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--crimson); }
+
+        .dropdown { position: relative; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 180px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            top: 100%;
+            left: 0;
+            padding: 10px 0;
+            border-top: 3px solid var(--crimson);
+            list-style: none;
+        }
+        .dropdown:hover .dropdown-content { display: block; }
+        .dropdown-content li a { text-transform: none; padding: 10px 20px; display: block; font-size: 0.9rem; }
+        .dropdown-content li a:hover { background: #f8f9fa; color: var(--crimson); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 40vh;
+            background: linear-gradient(rgba(26, 48, 102, 0.85), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1541339907198-e08756ebafe3?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.1rem; opacity: 0.9; max-width: 700px; font-weight: 300; }
+
+        /* --- CONTENT CARDS --- */
+        .container { max-width: 1100px; margin: -50px auto 60px; padding: 0 20px; }
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            border-left: 8px solid var(--crimson);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.6s ease-out;
+        }
+        .card.active { opacity: 1; transform: translateY(0); }
+
+        .section-title { color: var(--navy-dark); margin-bottom: 25px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+        /* --- TABLES --- */
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #f1f5f9; padding: 15px; text-align: left; font-size: 0.9rem; }
+        td { padding: 12px 15px; border-bottom: 1px solid #edf2f7; font-size: 0.9rem; }
+        .label { font-weight: 700; color: #555; width: 35%; }
+
+        .btn-doc {
+            background: var(--navy-dark);
+            color: white;
+            padding: 6px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+        .btn-doc:hover { background: var(--crimson); }
+
+        /* --- STAFF & INFRA GRID --- */
+        .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        .stat-box { background: #f8fafc; padding: 20px; border-radius: 12px; text-align: center; border: 1px solid #e2e8f0; }
+        .stat-box h4 { color: var(--crimson); font-size: 1.4rem; }
+        .stat-box p { font-size: 0.8rem; text-transform: uppercase; font-weight: 600; color: #64748b; }
+
+        footer { background: var(--navy-dark); color: white; text-align: center; padding: 40px; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .top-bar, .nav-links { display: none; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="contact-info">
+            <span><i class="fa fa-phone"></i> +91 8956113596</span>
+            <span><i class="fa fa-envelope"></i> info@cagschool.com</span>
+        </div>
+        <div class="socials">
+            <span>We're on your favourite socials!</span>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo-container">
+                <div class="logo-text">
+                    <h2>Crimson Anisha<br>Global School</h2>
+                    <div class="tagline-box">Committed to Excellence</div>
+                </div>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Admission</a></li>
+                <li><a href="#">Discover <i class="fa fa-chevron-down"></i></a></li>
+                <li><a href="https://www.tictactoepreschools.com">Tic Tac Toe Preschool <i class="fa fa-chevron-down"></i></a></li>
+                <li class="dropdown">
+                    <a href="#">Mandatory Disclosure <i class="fa fa-chevron-down"></i></a>
+                    <ul class="dropdown-content">
+                        <li><a href="undri.html">Undri School</a></li>
+                        <li><a href="marunji.html">Marunji School</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Experience <i class="fa fa-chevron-down"></i></a></li>
+                <li><a href="#">Connect <i class="fa fa-chevron-down"></i></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 style="text-transform: uppercase;">Mandatory Public Disclosure</h1>
+        <p>Providing transparent academic and administrative data for our Undri Campus in compliance with CBSE regulations.</p>
+    </section>
+
+    <div class="container">
+        
+        <div class="card reveal">
+            <h2 class="section-title">A: GENERAL INFORMATION</h2>
+            <div class="table-wrapper">
+                <table>
+                    <tr><td class="label">NAME OF THE SCHOOL</td><td>Crimson Anisha Global School, Undri.</td></tr>
+                    <tr><td class="label">AFFILIATION NO.</td><td>1130914</td></tr>
+                    <tr><td class="label">SCHOOL CODE</td><td>30880</td></tr>
+                    <tr><td class="label">COMPLETE ADDRESS</td><td>S. No, 13, 1/1, Kad Nagar NIBM Rd, Undri, Pune, Maharashtra 411028</td></tr>
+                    <tr><td class="label">PRINCIPAL NAME & QUALIFICATION</td><td>MS Rani Thomas, B Sc, B Ed.</td></tr>
+                    <tr><td class="label">SCHOOL EMAIL ID</td><td>Principal.undri@cagschool.com</td></tr>
+                    <tr><td class="label">CONTACT DETAILS</td><td>7387054020 / 8956125971</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <h2 class="section-title">B: DOCUMENTS AND INFORMATION</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead><tr><th>DOCUMENTS / INFORMATION</th><th>UPLOADED DOCUMENTS</th></tr></thead>
+                    <tr><td>Affiliation/Upgradation Letter</td><td><a href="https://drive.google.com/file/d/1JRMI3nxU_xBPSrIZ0mAlb4mVn3ajnzlD/view" class="btn-doc" target="_blank">View File</a></td></tr>
+                    <tr><td>Societies/Trust Registration</td><td><a href="https://drive.google.com/file/d/1itkdYIRplGLWWWkbMk--HtSdYdu1GwjX/view" class="btn-doc" target="_blank">View File</a></td></tr>
+                    <tr><td>No Objection Certificate (NOC)</td><td><a href="https://drive.google.com/file/d/11I9IRBso-joL7de29FBnz6QMJcYgntU_/view" class="btn-doc" target="_blank">View File</a></td></tr>
+                    <tr><td>Recognition Certificate Under RTE</td><td><a href="https://drive.google.com/file/d/1wdC8dWkZ971Sl7XWnX1p5yr_9ZxIlb7-/view" class="btn-doc" target="_blank">View File</a></td></tr>
+                    <tr><td>Valid Building Safety Certificate</td><td><a href="https://drive.google.com/file/d/1f01Wm7hYh5xykjL1OJqgPNmLW9KjIo-F/view" class="btn-doc" target="_blank">View File</a></td></tr>
+                    <tr><td>Valid Fire Safety Certificate</td><td><a href="https://drive.google.com/file/d/1GVdjkhLbeAgyKVAaLtAB8ZeVdZ_oX7cg/view" class="btn-doc" target="_blank">View File</a></td></tr>
+                    <tr><td>Self Certification By School</td><td><a href="https://drive.google.com/file/d/1E-zocyz1HURl3GVMSeMVuXP6fF1KApfS/view" class="btn-doc" target="_blank">View File</a></td></tr>
+                    <tr><td>Valid Water & Health Certificate</td><td><a href="https://drive.google.com/file/d/1lbaXpA3I2m0atbluekx7Ke_3p4v4Zgr7/view" class="btn-doc" target="_blank">View File</a></td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <h2 class="section-title">C: RESULT AND ACADEMICS</h2>
+            <div class="table-wrapper">
+                <table>
+                    <tr><td class="label">FEE STRUCTURE</td><td><a href="https://drive.google.com/file/d/1st2TzsxWKbxIUj1u53FTBeRZvk6a5QTZ/view" class="btn-doc" target="_blank">Download</a></td></tr>
+                    <tr><td class="label">ANNUAL ACADEMIC CALENDAR</td><td><a href="https://drive.google.com/file/d/12yGyw5kwofX4IyINZ3WQRMWnljEb94Z_/view" class="btn-doc" target="_blank">Download</a></td></tr>
+                    <tr><td class="label">SCHOOL MANAGEMENT COMMITTEE</td><td><a href="https://drive.google.com/file/d/1sg85npHDsKagwc7qSFvRA4c2mviwgCUY/view" class="btn-doc" target="_blank">Download</a></td></tr>
+                    <tr><td class="label">PTA MEMBERS LIST</td><td><a href="https://drive.google.com/file/d/19fs0GL4-cHdVx1d0K0XArZN2XGiWX-3H/view" class="btn-doc" target="_blank">Download</a></td></tr>
+                </table>
+            </div>
+
+            <h3 style="margin: 25px 0 10px; font-size: 1rem; color: var(--crimson);">CLASS X RESULTS</h3>
+            <div class="table-wrapper">
+                <table>
+                    <tr style="background: #f8fafc; font-weight: bold;"><td>YEAR</td><td>REGISTERED</td><td>PASSED</td><td>PASS %</td></tr>
+                    <tr><td>2022-23</td><td>11</td><td>11</td><td>100%</td></tr>
+                    <tr><td>2023-24</td><td>19</td><td>19</td><td>100%</td></tr>
+                    <tr><td>2024-25</td><td>39</td><td>39</td><td>100%</td></tr>
+                </table>
+            </div>
+
+            <h3 style="margin: 25px 0 10px; font-size: 1rem; color: var(--crimson);">CLASS XII RESULTS</h3>
+            <div class="table-wrapper">
+                <table>
+                    <tr style="background: #f8fafc; font-weight: bold;"><td>YEAR</td><td>REGISTERED</td><td>PASSED</td><td>PASS %</td></tr>
+                    <tr><td>2022-23</td><td>02</td><td>02</td><td>100%</td></tr>
+                    <tr><td>2023-24</td><td>12</td><td>11</td><td>92%</td></tr>
+                    <tr><td>2024-25</td><td>206</td><td>203</td><td>98.5%</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <h2 class="section-title">D: STAFF (TEACHING)</h2>
+            <div class="grid-stats">
+                <div class="stat-box"><h4>85</h4><p>Total Teachers</p></div>
+                <div class="stat-box"><h4>20</h4><p>PGT Teachers</p></div>
+                <div class="stat-box"><h4>18</h4><p>TGT Teachers</p></div>
+                <div class="stat-box"><h4>27</h4><p>PRT Teachers</p></div>
+                <div class="stat-box"><h4>1:1.5</h4><p>Teacher Ratio</p></div>
+                <div class="stat-box"><h4>Ms Siona M</h4><p>Counsellor</p></div>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <h2 class="section-title">E: SCHOOL INFRASTRUCTURE</h2>
+            <div class="grid-stats">
+                <div class="stat-box"><h4>10130</h4><p>Campus Area (SQ MTR)</p></div>
+                <div class="stat-box"><h4>61</h4><p>Class Rooms (53.47 SQM)</p></div>
+                <div class="stat-box"><h4>06</h4><p>Laboratories (455.3 SQM)</p></div>
+                <div class="stat-box"><h4>46</h4><p>Girls Toilets</p></div>
+                <div class="stat-box"><h4>35</h4><p>Boys Toilets</p></div>
+                <div class="stat-box"><h4>Y</h4><p>Internet Facility</p></div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="#" class="btn-doc" style="padding: 12px 25px; background: var(--crimson);">
+                    <i class="fab fa-youtube"></i> Watch School Inspection Video
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Crimson Anisha Global School - Undri Campus. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Scroll Animation Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
